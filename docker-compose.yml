@@ -1,0 +1,89 @@
+services:
+  hadoop-master:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: hadoop-midterm:3.4.1
+    container_name: hadoop-master
+    hostname: hadoop-master
+    environment:
+      - HADOOP_ROLE=master
+    ports:
+      - "9870:9870"   # HDFS NameNode Web UI
+      - "8088:8088"   # YARN ResourceManager Web UI
+      - "19888:19888" # MapReduce JobHistory Server Web UI
+      - "9000:9000"   # HDFS NameNode RPC
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+      - ./data:/workspace/data
+      - ./scripts:/workspace/scripts
+      - ./results:/workspace/results
+    networks:
+      - hadoop-net
+
+  hadoop-worker1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: hadoop-midterm:3.4.1
+    container_name: hadoop-worker1
+    hostname: hadoop-worker1
+    environment:
+      - HADOOP_ROLE=worker
+    depends_on:
+      - hadoop-master
+    ports:
+      - "9864:9864"   # DataNode 1 Web UI
+      - "8042:8042"   # NodeManager 1 Web UI
+    volumes:
+      - datanode1_data:/hadoop/dfs/data
+    networks:
+      - hadoop-net
+
+  hadoop-worker2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: hadoop-midterm:3.4.1
+    container_name: hadoop-worker2
+    hostname: hadoop-worker2
+    environment:
+      - HADOOP_ROLE=worker
+    depends_on:
+      - hadoop-master
+    ports:
+      - "9865:9864"   # DataNode 2 Web UI
+      - "8043:8042"   # NodeManager 2 Web UI
+    volumes:
+      - datanode2_data:/hadoop/dfs/data
+    networks:
+      - hadoop-net
+
+  hadoop-worker3:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: hadoop-midterm:3.4.1
+    container_name: hadoop-worker3
+    hostname: hadoop-worker3
+    environment:
+      - HADOOP_ROLE=worker
+    depends_on:
+      - hadoop-master
+    ports:
+      - "9866:9864"   # DataNode 3 Web UI
+      - "8044:8042"   # NodeManager 3 Web UI
+    volumes:
+      - datanode3_data:/hadoop/dfs/data
+    networks:
+      - hadoop-net
+
+volumes:
+  namenode_data:
+  datanode1_data:
+  datanode2_data:
+  datanode3_data:
+
+networks:
+  hadoop-net:
+    driver: bridge

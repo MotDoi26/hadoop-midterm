@@ -1,0 +1,38 @@
+﻿# Generated datasets and large outputs (do not push to GitHub)
+data/*.log
+data/*.txt
+data/output/
+results/*.txt
+results/*.csv
+
+# Keep reports, slides, images, and doc build scripts strictly local (never push to GitHub)
+report/
+slides/
+results/screenshots/
+results/charts/
+results/diagrams/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.docx
+*.pptx
+*.pdf
+scripts/build_report.py
+scripts/build_slides.py
+scripts/build_demo_doc.py
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
+~$*.docx
+~$*.pptx

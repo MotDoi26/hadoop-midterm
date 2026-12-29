@@ -1,0 +1,89 @@
+{
+  "cluster": {
+    "hadoop_version": "3.4.1",
+    "nodes": 4,
+    "master": "hadoop-master (NameNode, ResourceManager, JobHistoryServer)",
+    "workers": ["hadoop-worker1", "hadoop-worker2", "hadoop-worker3"],
+    "host_specs": "Windows AMD64, 12 logical CPU cores, 16 GB RAM, Docker Desktop (WSL 2)",
+    "hdfs_blocksize_mb": 64,
+    "hdfs_replication": 3,
+    "yarn_worker_memory_mb": 2048,
+    "yarn_worker_vcores": 2
+  },
+  "dataset": {
+    "filename": "web_access.log",
+    "lines": 2000000,
+    "size_bytes": 255651446,
+    "size_mb": 243.81,
+    "hdfs_blocks": 4,
+    "total_bandwidth_bytes": 45234401302,
+    "total_bandwidth_gb": 42.13
+  },
+  "experiment1_weblog_3workers": {
+    "job_id": "job_1798360180031_0001",
+    "wall_time_sec": 35.34,
+    "mr_elapsed_sec": 19,
+    "map_input_records": 2000000,
+    "map_output_records": 10000000,
+    "map_output_bytes": 158079744,
+    "combine_output_records": 2600,
+    "reduce_shuffle_bytes": 54493,
+    "combiner_reduction_pct": 99.97,
+    "data_local_maps": "5/5 (100%)",
+    "anomalous_ips": [
+      {"ip": "185.220.101.42", "requests": 130777, "share_pct": 6.54},
+      {"ip": "45.33.32.156", "requests": 90504, "share_pct": 4.53},
+      {"ip": "198.51.100.77", "requests": 59753, "share_pct": 2.99}
+    ],
+    "http_status": {
+      "200": 1354353,
+      "301": 68284,
+      "304": 137734,
+      "400": 34521,
+      "401": 42420,
+      "403": 98083,
+      "404": 184799,
+      "500": 62608,
+      "503": 17198
+    }
+  },
+  "experiment2_fault_tolerance": {
+    "job_id": "job_1798360180031_0002",
+    "failed_node": "hadoop-worker3 (172.18.0.3)",
+    "wall_time_sec": 113.4,
+    "mr_elapsed_sec": 52,
+    "data_loss": "0% (bit-for-bit identical output)",
+    "verified_bytes_total": 45234401302,
+    "verified_top_ip_count": 130777,
+    "verified_http_200": 1354353
+  },
+  "experiment3_benchmark": {
+    "seq_1slot_job_id": "job_1798360180031_0003",
+    "seq_1slot_wall_sec": 49,
+    "seq_1slot_mr_sec": 36,
+    "par_3workers_job_id": "job_1798360180031_0004",
+    "par_3workers_wall_sec": 27,
+    "par_3workers_mr_sec": 17,
+    "wall_speedup": 1.81,
+    "mr_speedup": 2.12,
+    "testdfsio_write": {
+      "files": 6,
+      "size_each_mb": 32,
+      "total_mb": 192,
+      "throughput_mb_s": 9.8,
+      "avg_io_rate_mb_s": 9.9,
+      "std_dev": 0.98,
+      "exec_time_sec": 24.03
+    },
+    "testdfsio_read": {
+      "files": 6,
+      "size_each_mb": 32,
+      "total_mb": 192,
+      "throughput_mb_s": 88.97,
+      "avg_io_rate_mb_s": 155.33,
+      "std_dev": 84.99,
+      "exec_time_sec": 20.62,
+      "data_local_maps": "6/6 (100%)"
+    }
+  }
+}
